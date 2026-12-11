@@ -1,0 +1,350 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system GoWise Education — "Pacific Horizon & Precision Navigation".
+ *
+ * Paleta convertida do hex do planejamento para oklch (PRD D-03).
+ * O site é dark por padrão (abyss), com seções claras (sand/paper) alternadas.
+ * Nunca usar utilitários de cor crus em componentes.
+ */
+
+@theme {
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* GoWise — superfícies */
+  --color-abyss: var(--abyss);
+  --color-slate-teal: var(--slate-teal);
+  --color-sand: var(--sand);
+  --color-paper: var(--paper);
+
+  /* GoWise — marca & acento */
+  --color-amber: var(--amber);
+  --color-amber-glow: var(--amber-glow);
+  --color-eucalyptus: var(--eucalyptus);
+  --color-eucalyptus-glow: var(--eucalyptus-glow);
+  --color-pacific: var(--pacific);
+
+  /* GoWise — texto */
+  --color-on-dark: var(--on-dark);
+  --color-muted-dark: var(--muted-dark);
+  --color-on-light: var(--on-light);
+  --color-muted-light: var(--muted-light);
+
+  --color-hairline-dark: var(--hairline-dark);
+  --color-hairline-light: var(--hairline-light);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Superfícies (PRD D-03) */
+  --abyss: oklch(0.1779 0.0204 226.1);
+  --slate-teal: oklch(0.2468 0.0327 227.06);
+  --sand: oklch(0.9645 0.0098 87.47);
+  --paper: oklch(1 0 0);
+
+  /* Marca & acento */
+  --amber: oklch(0.7542 0.1652 62.85);
+  --amber-glow: oklch(0.8208 0.1486 72.1);
+  --eucalyptus: oklch(0.4744 0.0847 167.15);
+  --eucalyptus-glow: oklch(0.78 0.12 167);
+  --pacific: oklch(0.6743 0.1201 216.54);
+
+  /* Texto */
+  --on-dark: oklch(0.9585 0.0098 87.47);
+  --muted-dark: oklch(0.7187 0.0252 223.82);
+  --on-light: oklch(0.2031 0.0238 225.86);
+  --muted-light: oklch(0.5 0.029 225.83);
+
+  --hairline-dark: oklch(0.9585 0.0098 87.47 / 0.12);
+  --hairline-light: oklch(0.2031 0.0238 225.86 / 0.1);
+
+  /* Tema do app: dark por padrão */
+  --background: var(--abyss);
+  --foreground: var(--on-dark);
+  --card: var(--slate-teal);
+  --card-foreground: var(--on-dark);
+  --popover: var(--slate-teal);
+  --popover-foreground: var(--on-dark);
+  --primary: var(--amber);
+  --primary-foreground: var(--abyss);
+  --secondary: var(--slate-teal);
+  --secondary-foreground: var(--on-dark);
+  --muted: var(--slate-teal);
+  --muted-foreground: var(--muted-dark);
+  --accent: var(--amber-glow);
+  --accent-foreground: var(--abyss);
+  --destructive: oklch(0.637 0.208 25.331);
+  --destructive-foreground: var(--on-dark);
+  --border: var(--hairline-dark);
+  --input: oklch(0.9585 0.0098 87.47 / 0.16);
+  --ring: var(--amber);
+
+  --chart-1: var(--amber);
+  --chart-2: var(--pacific);
+  --chart-3: var(--eucalyptus);
+  --chart-4: var(--amber-glow);
+  --chart-5: var(--muted-dark);
+
+  color-scheme: dark;
+}
+
+/* Seções claras: aplicam a classe `section-light` no bloco (PRD D-03). */
+.section-light {
+  --background: var(--sand);
+  --foreground: var(--on-light);
+  --card: var(--paper);
+  --card-foreground: var(--on-light);
+  --popover: var(--paper);
+  --popover-foreground: var(--on-light);
+  --primary: var(--amber);
+  --primary-foreground: var(--abyss);
+  --secondary: var(--paper);
+  --secondary-foreground: var(--on-light);
+  --muted: oklch(0.936 0.012 87.47);
+  --muted-foreground: var(--muted-light);
+  --accent: var(--amber);
+  --accent-foreground: var(--abyss);
+  --border: var(--hairline-light);
+  --input: oklch(0.2031 0.0238 225.86 / 0.14);
+  --ring: var(--amber);
+  color-scheme: light;
+}
+
+.dark {
+  --background: var(--abyss);
+  --foreground: var(--on-dark);
+  --card: var(--slate-teal);
+  --card-foreground: var(--on-dark);
+  --popover: var(--slate-teal);
+  --popover-foreground: var(--on-dark);
+  --primary: var(--amber);
+  --primary-foreground: var(--abyss);
+  --secondary: var(--slate-teal);
+  --secondary-foreground: var(--on-dark);
+  --muted: var(--slate-teal);
+  --muted-foreground: var(--muted-dark);
+  --accent: var(--amber-glow);
+  --accent-foreground: var(--abyss);
+  --border: var(--hairline-dark);
+  --input: oklch(0.9585 0.0098 87.47 / 0.16);
+  --ring: var(--amber);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Âncoras não podem ficar escondidas sob o header fixo. */
+  section[id],
+  #cursos {
+    scroll-margin-top: 6.5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-amber);
+    color: var(--color-abyss);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-abyss);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.9585 0.0098 87.47 / 0.16);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-amber);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* —— Utilitários do design system GoWise —— */
+
+@utility glass-dark {
+  background-image: linear-gradient(
+    160deg,
+    oklch(0.2468 0.0327 227.06 / 0.72),
+    oklch(0.1779 0.0204 226.1 / 0.55)
+  );
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+@utility glass-light {
+  background-image: linear-gradient(
+    160deg,
+    oklch(1 0 0 / 0.86),
+    oklch(0.9645 0.0098 87.47 / 0.7)
+  );
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+
+@utility glow-amber {
+  box-shadow:
+    0 0 0 1px oklch(0.7542 0.1652 62.85 / 0.35),
+    0 18px 60px -18px oklch(0.7542 0.1652 62.85 / 0.45);
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  line-height: 1.1;
+}
+
+@utility data-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+@utility grain {
+  position: relative;
+}
+@utility grain-overlay {
+  background-image: radial-gradient(oklch(0.9585 0.0098 87.47 / 0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 100%);
+}
+
+@keyframes gowise-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes gowise-blink {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes gowise-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-pulse-dot {
+  animation: gowise-pulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-blink {
+  animation: gowise-blink 1.4s ease-in-out infinite;
+}
+.animate-drift {
+  animation: gowise-drift 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

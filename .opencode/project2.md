@@ -1,0 +1,1 @@
+Parece que esqueceram de perth, avalie se foi proposital ou se foi uma falha de planejamento e se for o caso adicione-o com o mesmo profissionalismo em todas as sessões correspondentes de forma conforme fizer sentido
