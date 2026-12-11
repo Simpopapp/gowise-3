@@ -14,6 +14,8 @@ import { buildLeadMessage, buildWaUrl } from '@/lib/flight-plan/whatsapp';
 import { parseEntryParams, shouldOpenChat } from '@/lib/flight-plan/entry-params';
 import { firstIncompleteStep, TOTAL_STEPS, dossierBadge } from '@/lib/flight-plan/steps';
 import type { StudentFlightPlan } from '@/lib/flight-plan/types';
+import { CITIES, CITY_BY_ID, CITY_LABEL, IATA_LABEL } from '@/lib/flight-plan/cities';
+import { cityIndex, cityCostIndex } from '@/lib/flight-plan/engine';
 
 const base: StudentFlightPlan = {
   sessionId: 'sess-1',
@@ -30,6 +32,26 @@ const base: StudentFlightPlan = {
 };
 
 describe('Motor de estimativa (PRD §9)', () => {
+  it('includes Perth alongside all four original destinations', () => {
+    expect(CITIES.map((city) => city.id)).toEqual(['sydney', 'melbourne', 'brisbane', 'gold-coast', 'perth']);
+    expect(CITY_BY_ID.perth.iata).toBe('PER');
+    expect(CITY_LABEL.perth).toBe('Perth');
+    expect(IATA_LABEL.perth).toBe('PER');
+  });
+
+  it('uses the same provisional Perth index in the catalog and estimate', () => {
+    expect(cityIndex('perth')).toBe(1.09);
+    expect(cityCostIndex('perth')).toBe(1.09);
+    expect(CITY_BY_ID.perth.costIndex).toBe(1.09);
+    expect(CITY_BY_ID.perth.x).toBe(137.5);
+    expect(CITY_BY_ID.perth.y).toBe(534.2);
+  });
+
+  it('calculates a finite Perth estimate without changing existing fees', () => {
+    const estimate = estimateRange({ ...base, englishLevel: 'basico', companion: 'sozinho', preferredCity: 'perth' });
+    expect(estimate).toMatchObject({ audMin: 8252, audMax: 11378, brlMin: 30532, brlMax: 42099, cityIndex: 1.09 });
+  });
+
   it('calcula a faixa de um perfil solo em Brisbane com inglês básico', () => {
     const est = estimateRange({
       ...base,
@@ -166,9 +188,19 @@ describe('Handoff do WhatsApp (PRD §9.1)', () => {
     const url = buildWaUrl('Opa Zé! Teste');
     expect(url).toBe('https://wa.me/61423944396?text=Opa%20Z%C3%A9!%20Teste');
   });
+
+  it('preserves Perth as the chosen destination in the WhatsApp handoff', () => {
+    const perthPlan = { ...plan, preferredCity: 'perth' as const };
+    const message = buildLeadMessage(perthPlan, estimateRange(perthPlan), 'GW-7K2M');
+    expect(message).toContain('• Cidade de interesse: Perth');
+    expect(new URL(buildWaUrl(message)).searchParams.get('text')).toContain('• Cidade de interesse: Perth');
+  });
 });
 
 describe('Entrada contextualizada (PRD D-13)', () => {
+  it.each(['?cidade=perth', '?cidade=PER', '?city=perth'])('accepts Perth entry %s', (query) => {
+    expect(parseEntryParams(query).city).toBe('perth');
+  });
   it('lê cidade e perfil 30+ da query', () => {
     expect(parseEntryParams('?cidade=brisbane')).toMatchObject({ city: 'brisbane', perfil30Plus: false });
     expect(parseEntryParams('?cidade=gold-coast&perfil=30plus')).toMatchObject({

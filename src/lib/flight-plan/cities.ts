@@ -17,10 +17,10 @@ export interface CityInfo {
   elicos: string;
   vet: string;
   higherEd: string;
+  costNote?: string;
 }
 
-export const CITIES: CityInfo[] = [
-  {
+const SYDNEY: CityInfo = {
     id: 'sydney',
     name: 'Sydney',
     iata: 'SYD',
@@ -35,8 +35,8 @@ export const CITIES: CityInfo[] = [
     elicos: 'Inglês geral ou acadêmico com progressão para VET na própria cidade.',
     vet: 'Colleges com foco em business, gestão e TI — demanda alta, vagas disputadas.',
     higherEd: 'Universidades de nome forte; exige IELTS/PTE mais alto e comprovação financeira maior.',
-  },
-  {
+  };
+const MELBOURNE: CityInfo = {
     id: 'melbourne',
     name: 'Melbourne',
     iata: 'MEL',
@@ -51,8 +51,8 @@ export const CITIES: CityInfo[] = [
     elicos: 'ELICOS com caminho para foundation ou diploma em institutos ligados à universidade.',
     vet: 'Muita oferta em design, hospitalidade, saúde e engenharia.',
     higherEd: 'Forte em graduação e pós; o custo de moradia pesa mais que em Brisbane.',
-  },
-  {
+  };
+const BRISBANE: CityInfo = {
     id: 'brisbane',
     name: 'Brisbane',
     iata: 'BNE',
@@ -67,8 +67,8 @@ export const CITIES: CityInfo[] = [
     elicos: 'ELICOS com turmas menores e progressão rápida para VET.',
     vet: 'Colleges com bom custo por semana de aula e boa inserção em trabalho part-time.',
     higherEd: 'Universidades sólidas com exigências de entrada um pouco mais acessíveis.',
-  },
-  {
+  };
+const GOLD_COAST: CityInfo = {
     id: 'gold-coast',
     name: 'Gold Coast',
     iata: 'OOL',
@@ -83,14 +83,34 @@ export const CITIES: CityInfo[] = [
     elicos: 'Inglês geral com foco em conversação e hospitalidade.',
     vet: 'Forte em hospitality, eventos, tourism e negócios.',
     higherEd: 'Campus de universidades grandes com foco em tourism e business.',
-  },
-];
+  };
+
+const PERTH: CityInfo = {
+  id: 'perth',
+  name: 'Perth',
+  iata: 'PER',
+  cost: '$$',
+  headline: 'Costa Oeste, Natureza & Vida Universitária',
+  vibe: 'Capital da Austrália Ocidental, praias e rotina ao ar livre',
+  detail:
+    'Perth combina vida urbana, praias e opções de estudo na costa oeste. A distância de Sydney, Melbourne e da base GoWise em Brisbane pede atenção às conexões aéreas, à acomodação e ao planejamento da chegada. Oportunidades de trabalho dependem do seu perfil e das condições do mercado — não são garantidas.',
+  costIndex: 1.09,
+  costNote: 'Índice de custo provisório para estimativa educativa; confirme moradia e curso com a GoWise.',
+  x: 137.5,
+  y: 534.2,
+  elicos: 'Inglês geral e acadêmico, com opções de preparação para IELTS/PTE. A progressão depende dos requisitos de cada instituição.',
+  vet: 'Cursos técnicos em áreas como negócios, tecnologia e hospitalidade. Compare carga horária, requisitos e localização antes de escolher.',
+  higherEd: 'Universidades com opções de graduação e pós-graduação. Inglês, formação anterior e orçamento orientam a escolha do curso.',
+};
+
+export const CITIES: CityInfo[] = [SYDNEY, MELBOURNE, BRISBANE, GOLD_COAST, PERTH];
 
 export const CITY_BY_ID: Record<Exclude<AusCity, 'indeciso'>, CityInfo> = {
-  sydney: CITIES[0]!,
-  melbourne: CITIES[1]!,
-  brisbane: CITIES[2]!,
-  'gold-coast': CITIES[3]!,
+  sydney: SYDNEY,
+  melbourne: MELBOURNE,
+  brisbane: BRISBANE,
+  'gold-coast': GOLD_COAST,
+  perth: PERTH,
 };
 
 export const CITY_LABEL: Record<AusCity, string> = {
@@ -98,6 +118,7 @@ export const CITY_LABEL: Record<AusCity, string> = {
   melbourne: 'Melbourne',
   brisbane: 'Brisbane',
   'gold-coast': 'Gold Coast',
+  perth: 'Perth',
   indeciso: 'Ainda não decidi',
 };
 
@@ -106,5 +127,6 @@ export const IATA_LABEL: Record<AusCity, string> = {
   melbourne: 'MEL',
   brisbane: 'BNE',
   'gold-coast': 'OOL',
+  perth: 'PER',
   indeciso: '—',
 };

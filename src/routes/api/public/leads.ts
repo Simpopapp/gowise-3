@@ -4,7 +4,7 @@ import { z } from 'zod';
 // POST /api/public/leads — este prefixo bypassa a auth do site publicado,
 // então o handler se valida sozinho: zod + rate-limit + resposta sem PII (PRD D-07).
 
-const leadSchema = z.object({
+export const leadSchema = z.object({
   sessionId: z.string().min(1).max(80),
   name: z.string().min(1).max(60),
   age: z.number().int().min(16).max(99),
@@ -12,7 +12,7 @@ const leadSchema = z.object({
   originCountry: z.string().min(1).max(80),
   englishLevel: z.enum(['basico', 'intermediario', 'avancado']),
   companion: z.enum(['sozinho', 'casal', 'familia']),
-  preferredCity: z.enum(['sydney', 'melbourne', 'brisbane', 'gold-coast', 'indeciso']),
+  preferredCity: z.enum(['sydney', 'melbourne', 'brisbane', 'gold-coast', 'perth', 'indeciso']),
   timeline: z.enum(['3-6-meses', '6-12-meses', '2027-mais', 'pesquisando']),
   whatsapp: z
     .string()

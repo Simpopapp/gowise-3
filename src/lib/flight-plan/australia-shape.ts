@@ -7,6 +7,7 @@ export const AUSTRALIA_PATHS: string[] = [
 ];
 
 export const AUSTRALIA_CITY_POINTS: Record<string, { x: number; y: number }> = {
+  'perth': { x: 137.5, y: 534.2 },
   'brisbane': { x: 903.2, y: 427.9 },
   'gold-coast': { x: 910.9, y: 440.6 },
   'sydney': { x: 865.8, y: 581.3 },

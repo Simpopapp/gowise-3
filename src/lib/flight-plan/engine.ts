@@ -24,10 +24,11 @@ export const VISA_FEE_AUD = 1600;
 export const FX_BRL_PER_AUD = 3.7;
 
 export const CITY_INDEX: Record<AusCity, number> = {
-  brisbane: 1.0,
-  'gold-coast': 1.0,
-  sydney: 1.18,
-  melbourne: 1.18,
+  brisbane: CITY_BY_ID.brisbane.costIndex,
+  'gold-coast': CITY_BY_ID['gold-coast'].costIndex,
+  sydney: CITY_BY_ID.sydney.costIndex,
+  melbourne: CITY_BY_ID.melbourne.costIndex,
+  perth: CITY_BY_ID.perth.costIndex,
   indeciso: 1.09,
 };
 

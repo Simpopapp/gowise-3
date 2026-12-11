@@ -19,10 +19,11 @@ const LABEL: Record<string, { dx: number; dy: number; anchor: 'start' | 'end' }>
   'gold-coast': { dx: 18, dy: 18, anchor: 'start' },
   sydney: { dx: 18, dy: 6, anchor: 'start' },
   melbourne: { dx: -18, dy: 6, anchor: 'end' },
+  perth: { dx: 20, dy: 6, anchor: 'start' },
 };
 
 /**
- * As quatro cidades são costeiras: as coordenadas reais caem em cima da linha da
+ * As cidades são costeiras: as coordenadas reais caem em cima da linha da
  * costa. Este inset empurra o nó para dentro da terra, sem alterar as coordenadas
  * geográficas de cities.ts.
  */
@@ -31,6 +32,7 @@ const NODE_INSET: Record<string, { dx: number; dy: number }> = {
   'gold-coast': { dx: -17, dy: 3 },
   sydney: { dx: -17, dy: 0 },
   melbourne: { dx: -2, dy: -17 },
+  perth: { dx: 17, dy: 0 },
 };
 
 export function AustraliaMap({
@@ -45,7 +47,7 @@ export function AustraliaMap({
       <svg
         viewBox="0 0 1000 900"
         role="img"
-        aria-label="Mapa da Austrália com Sydney, Melbourne, Brisbane e Gold Coast"
+        aria-label="Mapa da Austrália com Sydney, Melbourne, Brisbane, Gold Coast e Perth"
         className="h-auto w-full"
       >
         <defs>
@@ -169,14 +171,17 @@ export function AustraliaMap({
         })}
 
         <text
-          x="52"
+          x="40"
           y="862"
           className="font-mono"
           fontSize="18"
-          letterSpacing="3"
+          letterSpacing="0"
           fill="var(--color-muted-dark)"
           opacity="0.85"
         >
+          OCEANO ÍNDICO
+        </text>
+        <text x="960" y="862" textAnchor="end" className="font-mono" fontSize="18" fill="var(--color-muted-dark)" opacity="0.85">
           OCEANO PACÍFICO
         </text>
       </svg>

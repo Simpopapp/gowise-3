@@ -14,6 +14,8 @@ const CITY_ALIASES: Record<string, AusCity> = {
   'gold-coast': 'gold-coast',
   goldcoast: 'gold-coast',
   ool: 'gold-coast',
+  perth: 'perth',
+  per: 'perth',
 };
 
 export interface EntryParams {

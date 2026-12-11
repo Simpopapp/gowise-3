@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Estude na Austrália com um plano inteligente, não no improviso. Curso certo, custos reais e suporte de verdade em Sydney, Melbourne, Brisbane e Gold Coast. Desde 2016.",
+          "Estude na Austrália com um plano inteligente, não no improviso. Curso certo, estimativas educativas e planejamento da chegada em Sydney, Melbourne, Brisbane, Gold Coast e Perth. Desde 2016.",
       },
       { name: "author", content: "GoWise Education" },
       { name: "theme-color", content: "#071318" },

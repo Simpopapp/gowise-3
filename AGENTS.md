@@ -34,3 +34,7 @@ Can you help me with the following actions:
 null
 ## Verificação e Qualidade
 null
+
+## Destination contracts
+- Keep destination profiles in the shared city catalog and derive real-city estimate indices from it, so explorer details and estimates cannot drift.
+- Extend destination types, URL aliases and lead validation together when adding a city, so selections survive the complete handoff.

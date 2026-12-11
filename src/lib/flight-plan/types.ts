@@ -2,7 +2,7 @@
 
 export type EnglishLevel = 'basico' | 'intermediario' | 'avancado';
 export type TravelCompanion = 'sozinho' | 'casal' | 'familia';
-export type AusCity = 'sydney' | 'melbourne' | 'brisbane' | 'gold-coast' | 'indeciso';
+export type AusCity = 'sydney' | 'melbourne' | 'brisbane' | 'gold-coast' | 'perth' | 'indeciso';
 export type StartTimeline = '3-6-meses' | '6-12-meses' | '2027-mais' | 'pesquisando';
 
 export interface StudentFlightPlan {

@@ -85,8 +85,8 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-[52ch] text-[1.05rem] leading-[1.65] text-muted-dark">
-            Desde 2016 ajudando brasileiros a escolher o curso certo, entender custos reais e
-            desembarcar com suporte de verdade em Sydney, Melbourne, Brisbane e Gold Coast.
+            Desde 2016 ajudando brasileiros a escolher o curso certo, planejar custos e
+            a chegada em Sydney, Melbourne, Brisbane, Gold Coast e Perth, com suporte direto de Brisbane.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">

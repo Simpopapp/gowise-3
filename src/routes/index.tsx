@@ -20,7 +20,7 @@ export const Route = createFileRoute('/')({
       {
         name: "description",
         content:
-          'Chat diagnóstico com o Zé, direto de Brisbane: curso certo, custos reais e suporte na chegada. Sydney, Melbourne, Brisbane e Gold Coast. Desde 2016.',
+          'Chat diagnóstico com o Zé, direto de Brisbane: curso certo, estimativas educativas e planejamento da chegada. Sydney, Melbourne, Brisbane, Gold Coast e Perth. Desde 2016.',
       },
       { property: 'og:title', content: 'GoWise Education — Plano de Voo para a Austrália' },
       {
